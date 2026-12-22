@@ -35,25 +35,19 @@ export const DashboardContainer = () => {
         </div>
       ) : (
         <>
-          {widgets.includes("balance-card") && widgets.includes("bank-statement") && (
+          {(widgets.includes("balance-card") || widgets.includes("bank-statement")) && (
             <div className="flex flex-col lg:flex-row justify-center gap-8">
-              {renderWidget("balance-card")}
-              {renderWidget("bank-statement")}
+              {widgets.includes("balance-card") && renderWidget("balance-card")}
+              {widgets.includes("bank-statement") && renderWidget("bank-statement")}
             </div>
           )}
 
-          {widgets.includes("financial-summary") && !widgets.includes("balance-card") && !widgets.includes("bank-statement") && (
-            renderWidget("financial-summary")
-          )}
+          {widgets.includes("financial-summary") && renderWidget("financial-summary")}
 
-          {widgets.includes("financial-summary") && (widgets.includes("balance-card") || widgets.includes("bank-statement")) && (
-            renderWidget("financial-summary")
-          )}
-
-          {widgets.includes("balance-chart") && widgets.includes("category-chart") && (
+          {(widgets.includes("balance-chart") || widgets.includes("category-chart")) && (
             <div className="flex flex-col lg:flex-row justify-center gap-8">
-              {renderWidget("balance-chart")}
-              {renderWidget("category-chart")}
+              {widgets.includes("balance-chart") && renderWidget("balance-chart")}
+              {widgets.includes("category-chart") && renderWidget("category-chart")}
             </div>
           )}
 

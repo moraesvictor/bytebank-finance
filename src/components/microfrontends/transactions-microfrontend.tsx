@@ -15,10 +15,10 @@ export function TransactionsMicrofrontend() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const remote = (window as any).transactions;
+        const remote = window.transactions;
         if (remote && remote.get) {
           remote.get('./TransactionsContainer')
-            .then((factory: any) => {
+            .then((factory) => {
               const Component = factory();
               setRemoteComponent(() => Component);
             })
@@ -31,7 +31,7 @@ export function TransactionsMicrofrontend() {
         } else {
           setLoading(false);
         }
-      } catch (error) {
+      } catch {
         console.log('Remote transactions not available, using local module');
         setLoading(false);
       }

@@ -10,6 +10,15 @@ export type UserRecord = {
 
 const CURRENT_USER_KEY = "auth-current-user";
 
+const readSavedUser = (): UserRecord | null => {
+  try {
+    const saved = localStorage.getItem(CURRENT_USER_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    return null;
+  }
+};
+
 export function useAuthIndexedDB() {
   const dbRef = useRef<IDBDatabase | null>(null);
   const [ready, setReady] = useState(false);
@@ -32,6 +41,7 @@ export function useAuthIndexedDB() {
 
     openReq.onsuccess = () => {
       dbRef.current = openReq.result;
+      setCurrentUser(readSavedUser());
       setReady(true);
     };
 
@@ -46,12 +56,6 @@ export function useAuthIndexedDB() {
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    const saved = localStorage.getItem(CURRENT_USER_KEY);
-    if (saved) setCurrentUser(JSON.parse(saved));
-  }, [ready]);
 
   const withStore = <T>(
     mode: IDBTransactionMode,

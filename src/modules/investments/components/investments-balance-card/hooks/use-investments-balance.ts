@@ -1,7 +1,6 @@
 "use client";
-import { useMemo, useState, useEffect } from "react";
-import { useAuth } from "@/lib/indexedDb/auth-context";
-import { createInvestments } from "@/lib/faker/investment.factory";
+import { useMemo } from "react";
+import { useInvestments } from "@/modules/investments/investments-context";
 
 export type InvestmentsBalance = {
   totalInvested: number;
@@ -13,28 +12,10 @@ export type InvestmentsBalance = {
 };
 
 export const useInvestmentsBalance = (): InvestmentsBalance => {
-  const { currentUser, ready } = useAuth();
-  const [investments, setInvestments] = useState<
-    Awaited<ReturnType<typeof createInvestments>>
-  >([]);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isClient || !ready) return;
-
-    const seed = currentUser?.id || 0;
-    const count = 10 + (seed % 10);
-
-    const generatedInvestments = createInvestments(count);
-    setInvestments(generatedInvestments);
-  }, [isClient, ready, currentUser?.id]);
+  const investments = useInvestments();
 
   const balance = useMemo(() => {
-    if (!isClient || investments.length === 0) {
+    if (investments.length === 0) {
       return {
         totalInvested: 0,
         currentValue: 0,
@@ -82,7 +63,7 @@ export const useInvestmentsBalance = (): InvestmentsBalance => {
       variationPercentage: Number(variationPercentage.toFixed(1)),
       totalInvestments: investments.length,
     };
-  }, [investments, isClient]);
+  }, [investments]);
 
   return balance;
 };
