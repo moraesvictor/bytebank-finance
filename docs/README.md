@@ -1,6 +1,6 @@
 # 📚 Documentação do Projeto
 
-Bem-vindo à documentação do Tech Challenge Financial!
+Bem-vindo à documentação do ByteBank Finance!
 
 ## 📖 Índice
 

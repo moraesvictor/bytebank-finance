@@ -1,4 +1,4 @@
-# Tech Challenge Financial (ByteBank)
+# ByteBank Finance
 
 English | [Português](README.pt-BR.md)
 
@@ -44,8 +44,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Recharts, Faker, 
 You need Node.js 20.9 or later.
 
 ```bash
-git clone https://github.com/moraesvictor/tech-challenge.git
-cd tech-challenge
+git clone https://github.com/moraesvictor/bytebank-finance.git
+cd bytebank-finance
 npm ci
 npm run dev
 ```

@@ -1,11 +1,11 @@
-# 💰 Tech Challenge Financial - Sistema de Gerenciamento Financeiro
+# 💰 ByteBank Finance - Sistema de Gerenciamento Financeiro
 
 [English](README.md) | Português
 
 > **Nota (dezembro de 2026):** este é o texto da entrega do curso, mantido como foi escrito, só com os links quebrados corrigidos. O que difere do código:
 >
 > - A versão instalada do Next.js é a 16.1.4, não a 15.5.3.
-> - A pasta criada pelo `git clone` é `tech-challenge`. O arquivo `tailwind.config.ts` não existe: o Tailwind CSS 4 é configurado no CSS.
+> - A pasta criada pelo `git clone` é `bytebank-finance`. O arquivo `tailwind.config.ts` não existe: o Tailwind CSS 4 é configurado no CSS.
 > - As variantes do Button são `default`, `ghost` e `alert`. `primary` e `secondary` não existem.
 > - O Module Federation está só preparado e vem desligado. Não há microfrontends remotos: todos os módulos rodam neste repositório.
 > - O Recoil está instalado e tem atoms definidos, mas nenhuma tela usa. O estado fica em Context API.
@@ -184,8 +184,8 @@ docker-compose --version
 ### 1. Clone o repositório
 
 ```bash
-git clone git@github.com:moraesvictor/tech-challenge.git
-cd tech-challange-financial
+git clone git@github.com:moraesvictor/bytebank-finance.git
+cd bytebank-finance
 ```
 
 ### 2. Instale as dependências
@@ -219,7 +219,7 @@ npm start
 ### 1. Build da imagem Docker
 
 ```bash
-docker build -t tech-challenge-financial .
+docker build -t bytebank-finance .
 ```
 
 ### 2. Executar com Docker Compose
@@ -251,7 +251,7 @@ docker-compose up -d --build
 ## 📁 Estrutura do Projeto
 
 ```
-tech-challange-financial/
+bytebank-finance/
 ├── src/
 │   ├── app/                          # App Router do Next.js
 │   │   ├── (public)/                 # Rotas públicas
