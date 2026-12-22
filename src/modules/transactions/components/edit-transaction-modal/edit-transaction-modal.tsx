@@ -153,8 +153,14 @@ export const EditTransactionModal = ({
       />
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">Tipo</label>
+        <label
+          htmlFor="transaction-type"
+          className="text-sm font-medium text-gray-700"
+        >
+          Tipo
+        </label>
         <Dropdown
+          id="transaction-type"
           onChange={(value) => {
             setType(value as "credit" | "debit");
             setCategory(undefined);
@@ -168,8 +174,14 @@ export const EditTransactionModal = ({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">Categoria</label>
+        <label
+          htmlFor="transaction-category"
+          className="text-sm font-medium text-gray-700"
+        >
+          Categoria
+        </label>
         <Dropdown
+          id="transaction-category"
           onChange={(value) =>
             setCategory(value ? (value as TransactionCategory) : undefined)
           }

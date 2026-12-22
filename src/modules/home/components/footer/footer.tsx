@@ -26,6 +26,7 @@ export const Footer = () => {
           <div className="flex space-x-4">
             <Link
               href="https://www.facebook.com"
+              aria-label="Facebook"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-gray-300"
@@ -34,6 +35,7 @@ export const Footer = () => {
             </Link>
             <Link
               href="https://www.instagram.com"
+              aria-label="Instagram"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-gray-300"

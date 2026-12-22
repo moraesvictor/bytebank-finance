@@ -25,6 +25,7 @@ export const ToastBase = ({ id, message, type, onClose }: ToastProps) => {
       <span className="font-medium">{message}</span>
       <button
         onClick={() => onClose(id)}
+        aria-label="Fechar aviso"
         className="text-white/80 hover:text-white transition-colors"
       >
         <MdClose size={20} className="cursor-pointer" />
