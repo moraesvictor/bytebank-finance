@@ -1,6 +1,6 @@
 # 🚀 Guia de Deploy na Vercel
 
-Este guia explica como fazer o deploy do projeto Tech Challenge Financial na Vercel, plataforma recomendada para aplicações Next.js.
+Este guia explica como fazer o deploy do projeto ByteBank Finance na Vercel, plataforma recomendada para aplicações Next.js.
 
 ## 📋 Pré-requisitos
 

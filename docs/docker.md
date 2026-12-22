@@ -1,6 +1,6 @@
 # 🐳 Guia de Execução com Docker
 
-Este guia explica como executar o projeto Tech Challenge Financial usando Docker e Docker Compose.
+Este guia explica como executar o projeto ByteBank Finance usando Docker e Docker Compose.
 
 ## 📋 Pré-requisitos
 
@@ -24,7 +24,7 @@ Se não tiver instalado, consulte a [documentação oficial do Docker](https://d
 
 ```bash
 git clone <url-do-repositorio>
-cd tech-challange-financial
+cd bytebank-finance
 ```
 
 ### 2. Execute com Docker Compose
@@ -105,29 +105,29 @@ Se preferir não usar Docker Compose, você pode executar manualmente:
 ### 1. Construir a Imagem
 
 ```bash
-docker build -t tech-challenge-financial .
+docker build -t bytebank-finance .
 ```
 
 ### 2. Executar o Container
 
 ```bash
 docker run -d \
-  --name tech-challenge-financial \
+  --name bytebank-finance \
   -p 3000:3000 \
-  tech-challenge-financial
+  bytebank-finance
 ```
 
 ### 3. Ver Logs
 
 ```bash
-docker logs -f tech-challenge-financial
+docker logs -f bytebank-finance
 ```
 
 ### 4. Parar e Remover
 
 ```bash
-docker stop tech-challenge-financial
-docker rm tech-challenge-financial
+docker stop bytebank-finance
+docker rm bytebank-finance
 ```
 
 ## 🏗️ Estrutura do Dockerfile
@@ -234,7 +234,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: tech-challenge-financial-prod
+    container_name: bytebank-finance-prod
     ports:
       - "3000:3000"
     environment:
@@ -259,13 +259,13 @@ docker-compose -f docker-compose.prod.yml up -d
 ### Ver uso de recursos
 
 ```bash
-docker stats tech-challenge-financial
+docker stats bytebank-finance
 ```
 
 ### Inspecionar o container
 
 ```bash
-docker inspect tech-challenge-financial
+docker inspect bytebank-finance
 ```
 
 ## 🔐 Segurança

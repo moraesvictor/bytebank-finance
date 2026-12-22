@@ -1,4 +1,4 @@
-# 🔐 Segurança em Ambiente Cloud - Tech Challenge Financial
+# 🔐 Segurança em Ambiente Cloud - ByteBank Finance
 
 Este documento descreve as práticas de segurança implementadas no projeto para proteção em ambiente cloud, especialmente no deploy na Vercel.
 
