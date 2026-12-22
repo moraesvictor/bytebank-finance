@@ -15,10 +15,10 @@ export function InvestmentsMicrofrontend() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const remote = (window as any).investments;
+        const remote = window.investments;
         if (remote && remote.get) {
           remote.get('./InvestmentsContainer')
-            .then((factory: any) => {
+            .then((factory) => {
               const Component = factory();
               setRemoteComponent(() => Component);
             })
@@ -31,7 +31,7 @@ export function InvestmentsMicrofrontend() {
         } else {
           setLoading(false);
         }
-      } catch (error) {
+      } catch {
         console.log('Remote investments not available, using local module');
         setLoading(false);
       }

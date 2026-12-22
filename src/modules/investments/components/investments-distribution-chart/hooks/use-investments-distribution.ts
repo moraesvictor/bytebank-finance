@@ -1,8 +1,6 @@
 "use client";
-import { useMemo, useState, useEffect } from "react";
-import { useAuth } from "@/lib/indexedDb/auth-context";
-import { createInvestments } from "@/lib/faker/investment.factory";
-import { APP_CONSTANTS } from "@/lib/config/constants";
+import { useMemo } from "react";
+import { useInvestments } from "@/modules/investments/investments-context";
 import { InvestmentType } from "@/lib/types/investment.types";
 import { getInvestmentTypeName } from "@/lib/utils/investment-type-mapper";
 
@@ -26,33 +24,10 @@ const colors = [
 ];
 
 export const useInvestmentsDistribution = (): InvestmentDistribution[] => {
-  const { currentUser, ready } = useAuth();
-  const [investments, setInvestments] = useState<
-    Awaited<ReturnType<typeof createInvestments>>
-  >([]);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isClient || !ready) return;
-
-    const seed = currentUser?.id || 0;
-    const count =
-      APP_CONSTANTS.INVESTMENT_COUNT_MIN +
-      (seed %
-        (APP_CONSTANTS.INVESTMENT_COUNT_MAX -
-          APP_CONSTANTS.INVESTMENT_COUNT_MIN +
-          1));
-
-    const generatedInvestments = createInvestments(count);
-    setInvestments(generatedInvestments);
-  }, [isClient, ready, currentUser?.id]);
+  const investments = useInvestments();
 
   const distribution = useMemo(() => {
-    if (!isClient || investments.length === 0) {
+    if (investments.length === 0) {
       return [];
     }
 
@@ -88,7 +63,7 @@ export const useInvestmentsDistribution = (): InvestmentDistribution[] => {
         fill: colors[index % colors.length],
       }))
       .sort((a, b) => b.value - a.value);
-  }, [investments, isClient]);
+  }, [investments]);
 
   return distribution;
 };

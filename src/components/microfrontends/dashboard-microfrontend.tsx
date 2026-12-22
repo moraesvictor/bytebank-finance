@@ -15,10 +15,10 @@ export function DashboardMicrofrontend() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const remote = (window as any).dashboard;
+        const remote = window.dashboard;
         if (remote && remote.get) {
           remote.get('./DashboardContainer')
-            .then((factory: any) => {
+            .then((factory) => {
               const Component = factory();
               setRemoteComponent(() => Component);
             })
@@ -31,7 +31,7 @@ export function DashboardMicrofrontend() {
         } else {
           setLoading(false);
         }
-      } catch (error) {
+      } catch {
         console.log('Remote dashboard not available, using local module');
         setLoading(false);
       }

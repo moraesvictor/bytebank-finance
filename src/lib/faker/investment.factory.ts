@@ -82,6 +82,8 @@ export const createInvestmentHistory = (
       59
     );
 
+    const valuationDate = endOfMonth < now ? endOfMonth : now;
+
     let totalValue = 0;
 
     for (const investment of investments) {
@@ -89,9 +91,9 @@ export const createInvestmentHistory = (
         investment.date.split("/").reverse().join("-")
       );
 
-      if (investmentDate <= endOfMonth) {
+      if (investmentDate <= valuationDate) {
         const monthsHeld =
-          (endOfMonth.getTime() - investmentDate.getTime()) /
+          (valuationDate.getTime() - investmentDate.getTime()) /
           (1000 * 60 * 60 * 24 * 30);
         const returnAmount =
           investment.amount * (investment.returnRate / 100) * (monthsHeld / 12);

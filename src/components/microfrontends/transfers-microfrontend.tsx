@@ -15,10 +15,10 @@ export function TransfersMicrofrontend() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const remote = (window as any).transfers;
+        const remote = window.transfers;
         if (remote && remote.get) {
           remote.get('./TransfersContainer')
-            .then((factory: any) => {
+            .then((factory) => {
               const Component = factory();
               setRemoteComponent(() => Component);
             })
@@ -31,7 +31,7 @@ export function TransfersMicrofrontend() {
         } else {
           setLoading(false);
         }
-      } catch (error) {
+      } catch {
         console.log('Remote transfers not available, using local module');
         setLoading(false);
       }

@@ -21,7 +21,6 @@ export const TransactionsList = memo(() => {
   const { open, close } = useModal();
   const toast = useToastMethods();
   const [filteredTransactions, setFilteredTransactions] = useState<Transaction[]>([]);
-  const [displayedTransactions, setDisplayedTransactions] = useState<Transaction[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const observerTarget = useRef<HTMLDivElement>(null);
 
@@ -29,11 +28,10 @@ export const TransactionsList = memo(() => {
     return Math.ceil(filteredTransactions.length / ITEMS_PER_PAGE);
   }, [filteredTransactions.length]);
 
-  useEffect(() => {
-    const startIndex = 0;
-    const endIndex = currentPage * ITEMS_PER_PAGE;
-    setDisplayedTransactions(filteredTransactions.slice(startIndex, endIndex));
-  }, [filteredTransactions, currentPage]);
+  const displayedTransactions = useMemo(
+    () => filteredTransactions.slice(0, currentPage * ITEMS_PER_PAGE),
+    [filteredTransactions, currentPage]
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(

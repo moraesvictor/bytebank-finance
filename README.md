@@ -79,11 +79,8 @@ There are no automated tests. TypeScript is checked during `npm run build`.
 
 - Authentication is simulated in the browser and does not protect real data.
 - Transactions are generated again on every page load, so edits and transfers are lost.
-- Reloading a private page sends the user back to the home page to log in again.
-- The investment summary and charts each generate their own data, so their totals do not match.
-- Some dashboard widgets appear only in pairs: hiding the balance card also hides the statement, and the same applies to the two charts.
 - Recoil is installed and has atoms defined, but no screen uses them.
-- `npm run lint` currently fails because of an ESLint configuration error.
+- There are no automated tests.
 
 ## Licence
 

@@ -11,8 +11,8 @@
 > - O Recoil está instalado e tem atoms definidos, mas nenhuma tela usa. O estado fica em Context API.
 > - As páginas privadas são renderizadas no navegador, não no servidor.
 > - O usuário logado define só a quantidade de transações. Os valores são sorteados de novo a cada carregamento.
-> - A autenticação é simulada no navegador. Recarregar uma página privada leva de volta à página inicial.
-> - O projeto não tem testes automatizados, e `npm run lint` falha hoje por um erro de configuração.
+> - A autenticação é simulada no navegador.
+> - O projeto não tem testes automatizados.
 >
 > Licença: [MIT](LICENSE).
 
