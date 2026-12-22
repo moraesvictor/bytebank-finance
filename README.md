@@ -80,7 +80,6 @@ There are no automated tests. TypeScript is checked during `npm run build`.
 - Authentication is simulated in the browser and does not protect real data.
 - Transactions are generated again on every page load, so edits and transfers are lost.
 - Recoil is installed and has atoms defined, but no screen uses them.
-- There are no automated tests.
 
 ## Licence
 
