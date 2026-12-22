@@ -190,7 +190,7 @@ export const EditTransactionModal = ({
           placeholder="Selecione uma categoria (sugerida automaticamente)"
         />
         {category && (
-          <p className="text-xs text-cyan-600">
+          <p className="text-xs text-cyan-700">
             Categoria sugerida automaticamente baseada na descrição
           </p>
         )}

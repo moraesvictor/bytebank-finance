@@ -18,7 +18,7 @@ export const BankTransferCard = () => {
           <div className="flex items-center gap-2">
             <label
               htmlFor="transfer-type"
-              className="text-sm text-gray-500 w-12 shrink-0"
+              className="text-sm text-gray-600 w-12 shrink-0"
             >
               Tipo
             </label>

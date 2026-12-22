@@ -136,7 +136,7 @@ export const TransactionsFilters = ({
         {hasActiveFilters && (
           <button
             onClick={clearFilters}
-            className="ml-auto text-sm text-cyan-600 hover:text-cyan-700 underline"
+            className="ml-auto text-sm text-cyan-700 hover:text-cyan-800 underline"
             aria-label="Limpar filtros"
           >
             Limpar filtros

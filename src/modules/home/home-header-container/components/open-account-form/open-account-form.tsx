@@ -58,7 +58,7 @@ export const OpenAccountForm = ({ onClose }: { onClose: () => void }) => {
         </Button>
       </div>
 
-      {msg && <p className="text-red-500 mt-2">{msg}</p>}
+      {msg && <p className="text-red-700 mt-2">{msg}</p>}
     </form>
   );
 };

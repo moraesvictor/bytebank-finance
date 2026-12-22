@@ -8,7 +8,7 @@ export const Button = ({
 }: ButtonProps) => {
   const mapButtonColors: Record<BUTTON_VARIANTS, string> = {
     alert: "bg-red-600 text-white hover:bg-red-700",
-    default: "bg-cyan-600 text-white hover:bg-cyan-800",
+    default: "bg-cyan-700 text-white hover:bg-cyan-800",
     ghost:
       "bg-white text-black border border-gray-300 hover:bg-gray-200 hover:border-gray-400",
   };

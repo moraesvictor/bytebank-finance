@@ -40,7 +40,7 @@ export const InvestmentsBalanceCard = () => {
           <span
             className={
               variationPercentage >= 0
-                ? "text-green-700 text-sm"
+                ? "text-green-800 text-sm"
                 : "text-red-700 text-sm"
             }
           >
@@ -58,7 +58,7 @@ export const InvestmentsBalanceCard = () => {
             <BiTrendingUp /> Retorno acumulado:{" "}
             <strong
               className={
-                totalReturn >= 0 ? "text-green-700" : "text-red-700"
+                totalReturn >= 0 ? "text-green-800" : "text-red-700"
               }
             >
               {formattedTotalReturn} ({returnPercentage >= 0 ? "+" : ""}

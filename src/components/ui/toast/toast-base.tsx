@@ -7,10 +7,10 @@ import { useMemo } from "react";
 export const ToastBase = ({ id, message, type, onClose }: ToastProps) => {
   const colors = useMemo(
     () => ({
-      "bg-green-500": type === "success",
-      "bg-red-500": type === "error",
+      "bg-green-700": type === "success",
+      "bg-red-700": type === "error",
       "bg-yellow-400 text-black": type === "warning",
-      "bg-cyan-500": type === "info",
+      "bg-cyan-700": type === "info",
     }),
     [type]
   );

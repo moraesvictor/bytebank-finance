@@ -51,7 +51,7 @@ export const LoginForm = ({ onClose }: LoginFormProps) => {
         autoComplete="current-password"
       />
 
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      {error && <p className="text-red-700 text-sm">{error}</p>}
 
       <div className="flex gap-2 mt-4">
         <Button

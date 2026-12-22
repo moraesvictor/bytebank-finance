@@ -111,7 +111,7 @@ export const FileUpload = ({
                     {file?.name || "Arquivo anexado"}
                   </span>
                   {file && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-gray-600">
                       {(file.size / 1024).toFixed(2)} KB
                     </span>
                   )}
@@ -148,7 +148,7 @@ export const FileUpload = ({
             <p className="text-sm text-gray-600 mb-1">
               Clique para fazer upload ou arraste o arquivo aqui
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-600">
               Aceitos: {accept} (máx. {maxSize}MB)
             </p>
           </div>

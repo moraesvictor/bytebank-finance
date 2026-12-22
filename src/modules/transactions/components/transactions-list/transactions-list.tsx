@@ -78,32 +78,32 @@ export const TransactionsList = memo(() => {
       content: (
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-gray-500">Descrição</span>
+            <span className="text-sm text-gray-600">Descrição</span>
             <span className="text-lg font-semibold text-gray-900">
               {transaction.description}
             </span>
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-gray-500">Tipo</span>
+            <span className="text-sm text-gray-600">Tipo</span>
             <span className="text-lg font-semibold text-gray-900">
               {transaction.type === "credit" ? "Receita" : "Despesa"}
             </span>
           </div>
           {transaction.category && (
             <div className="flex flex-col gap-2">
-              <span className="text-sm text-gray-500">Categoria</span>
+              <span className="text-sm text-gray-600">Categoria</span>
               <span className="text-lg font-semibold text-gray-900">
                 {CATEGORY_LABELS[transaction.category]}
               </span>
             </div>
           )}
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-gray-500">Valor</span>
+            <span className="text-sm text-gray-600">Valor</span>
             <span
               className={`text-lg font-semibold ${
                 transaction.type === "credit"
-                  ? "text-green-600"
-                  : "text-red-600"
+                  ? "text-green-800"
+                  : "text-red-700"
               }`}
             >
               {transaction.type === "credit" ? "+" : "-"} R${" "}
@@ -111,26 +111,26 @@ export const TransactionsList = memo(() => {
             </span>
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-gray-500">Data</span>
+            <span className="text-sm text-gray-600">Data</span>
             <span className="text-lg font-semibold text-gray-900">
               {transaction.date}
             </span>
           </div>
           {transaction.attachmentUrl && (
             <div className="flex flex-col gap-2">
-              <span className="text-sm text-gray-500">Anexo</span>
+              <span className="text-sm text-gray-600">Anexo</span>
               <a
                 href={transaction.attachmentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-600 hover:text-cyan-700 underline"
+                className="text-cyan-700 hover:text-cyan-800 underline"
               >
                 Ver anexo
               </a>
             </div>
           )}
           <div className="flex flex-col gap-2">
-            <span className="text-sm text-gray-500">ID</span>
+            <span className="text-sm text-gray-600">ID</span>
             <span className="text-sm font-mono text-gray-600">
               {transaction.id}
             </span>
@@ -175,13 +175,13 @@ export const TransactionsList = memo(() => {
             <h2 className="text-2xl font-semibold text-gray-900">
               Listagem de Transações
             </h2>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-600">
               {displayedTransactions.length} de {filteredTransactions.length} transação(ões)
             </span>
           </div>
 
           {displayedTransactions.length === 0 ? (
-            <div className="py-8 text-center text-gray-500">
+            <div className="py-8 text-center text-gray-600">
               Nenhuma transação encontrada
             </div>
           ) : (
@@ -197,18 +197,18 @@ export const TransactionsList = memo(() => {
                         {tx.description}
                       </span>
                       <div className="flex items-center gap-4 mt-1">
-                        <span className="text-xs text-gray-500">{tx.date}</span>
+                        <span className="text-xs text-gray-600">{tx.date}</span>
                         <span
                           className={`text-xs font-medium ${
                             tx.type === "credit"
-                              ? "text-green-600"
-                              : "text-red-600"
+                              ? "text-green-800"
+                              : "text-red-700"
                           }`}
                         >
                           {tx.type === "credit" ? "Receita" : "Despesa"}
                         </span>
                         {tx.category && (
-                          <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
+                          <span className="text-xs text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
                             {CATEGORY_LABELS[tx.category]}
                           </span>
                         )}
@@ -219,8 +219,8 @@ export const TransactionsList = memo(() => {
                       <span
                         className={`text-lg font-semibold mr-4 ${
                           tx.type === "credit"
-                            ? "text-green-600"
-                            : "text-red-600"
+                            ? "text-green-800"
+                            : "text-red-700"
                         }`}
                       >
                         {tx.type === "credit" ? "+" : "-"} R${" "}
@@ -246,7 +246,7 @@ export const TransactionsList = memo(() => {
                         </button>
                         <button
                           onClick={() => handleDelete(tx)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="p-2 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
                           title="Deletar transação"
                           aria-label="Deletar transação"
                         >
@@ -273,13 +273,13 @@ export const TransactionsList = memo(() => {
           )}
 
           {currentPage < totalPages && (
-            <div ref={observerTarget} className="py-4 text-center text-gray-500">
+            <div ref={observerTarget} className="py-4 text-center text-gray-600">
               Carregando mais transações...
             </div>
           )}
 
           {displayedTransactions.length > 0 && currentPage >= totalPages && (
-            <div className="py-4 text-center text-gray-500 text-sm">
+            <div className="py-4 text-center text-gray-600 text-sm">
               Todas as transações foram carregadas
             </div>
           )}

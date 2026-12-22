@@ -27,11 +27,11 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
               {transaction.description}
             </h3>
             <div className="flex flex-wrap items-center gap-2 mt-2">
-              <span className="text-xs text-gray-500">{transaction.date}</span>
+              <span className="text-xs text-gray-600">{transaction.date}</span>
               <span
                 className={`text-xs font-medium px-2 py-0.5 rounded ${
                   transaction.type === "credit"
-                    ? "text-green-700 bg-green-50"
+                    ? "text-green-800 bg-green-50"
                     : "text-red-700 bg-red-50"
                 }`}
               >
@@ -46,7 +46,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
           </div>
           <span
             className={`text-xl font-bold ${
-              transaction.type === "credit" ? "text-green-600" : "text-red-600"
+              transaction.type === "credit" ? "text-green-800" : "text-red-700"
             }`}
           >
             {transaction.type === "credit" ? "+" : "-"} R${" "}
@@ -73,7 +73,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
           </button>
           <button
             onClick={() => onDelete(transaction)}
-            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            className="p-2 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
             title="Deletar transação"
             aria-label="Deletar transação"
           >

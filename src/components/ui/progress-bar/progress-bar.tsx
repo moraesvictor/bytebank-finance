@@ -37,7 +37,7 @@ export const ProgressBar = ({
       </div>
 
       {label && (
-        <p className="text-xs text-gray-400 mt-1 text-center">
+        <p className="text-xs text-gray-600 mt-1 text-center">
           {label.replace("{value}", `${Math.round(value)}%`)}
         </p>
       )}
