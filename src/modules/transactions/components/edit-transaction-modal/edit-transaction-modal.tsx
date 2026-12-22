@@ -29,7 +29,7 @@ export const EditTransactionModal = ({
 
   const [description, setDescription] = useState(transaction.description);
   const [amount, setAmount] = useState<number>(
-    Math.abs(transaction.amount * 100)
+    Math.round(Math.abs(transaction.amount) * 100)
   );
   const [type, setType] = useState<"credit" | "debit">(transaction.type);
   const [category, setCategory] = useState<TransactionCategory | undefined>(
