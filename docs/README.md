@@ -5,7 +5,7 @@ Bem-vindo à documentação do Tech Challenge Financial!
 ## 📖 Índice
 
 - [Guia de Execução com Docker](./docker.md) - Como executar o projeto usando Docker e Docker Compose
-- [README Principal](../README.md) - Documentação completa do projeto
+- [README Principal](../README.pt-BR.md) - Documentação completa do projeto
 
 ## 🚀 Início Rápido
 
@@ -46,7 +46,7 @@ Guia completo sobre:
 - Monitoramento e logs
 - Troubleshooting
 
-### [microfrontends.md](./microfrontends.md)
+### microfrontends.md (documento removido do repositório)
 Documentação completa sobre:
 - Arquitetura modular implementada
 - Preparação para microfrontends
@@ -66,6 +66,6 @@ Documentação completa sobre:
 
 ## 🔗 Links Úteis
 
-- [README Principal](../README.md)
-- [Estrutura do Projeto](../README.md#estrutura-do-projeto)
-- [Funcionalidades](../README.md#funcionalidades)
+- [README Principal](../README.pt-BR.md)
+- [Estrutura do Projeto](../README.pt-BR.md#-estrutura-do-projeto)
+- [Funcionalidades](../README.pt-BR.md#-funcionalidades)
