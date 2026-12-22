@@ -37,7 +37,7 @@ Taken from a local run with generated data.
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Recharts, Faker, IndexedDB, Docker and Vercel.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Recharts, Faker, IndexedDB, Vitest, Playwright, Docker and Vercel.
 
 ## How to run
 
@@ -68,12 +68,29 @@ src/
     faker/           data factories
     indexedDb/       simulated authentication
   middleware.ts    route redirects and security headers
+e2e/               end-to-end tests
 docs/              Docker, Vercel and security guides (Portuguese)
 ```
 
 ## Tests
 
-There are no automated tests. TypeScript is checked during `npm run build`.
+Unit tests use Vitest and Testing Library. They cover the financial calculations, the currency, date and validation helpers, the investment totals, the dashboard widgets and the edit form.
+
+End-to-end tests use Playwright on Chromium. They cover sign up and login, the session after a reload, transfers, editing and deleting transactions, investments and widgets. They also check the main screens with axe against WCAG 2.2 A and AA.
+
+The unit tests need Node.js 22.22.2 or later (22.x) or 24.15 or later (24.x).
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+The end-to-end tests start the production build on port 3187. Set `E2E_PORT` to use another one. GitHub Actions runs all of these checks on every pull request and on every push to `main`.
 
 ## Known limitations
 
