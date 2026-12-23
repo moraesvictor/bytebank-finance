@@ -45,14 +45,14 @@ export const DashBoardBankBalanceCard = () => {
           </span>
         </div>
 
-        <div className="flex gap-4 text-sm text-gray-800">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-800">
           <span className="flex items-center gap-2">
             <BiMoney /> Entradas:{" "}
-            <strong className="text-green-800">{formattedIncome}</strong>
+            <strong className="whitespace-nowrap text-green-800">{formattedIncome}</strong>
           </span>
           <span className="flex items-center gap-2">
             <AiOutlineAccountBook /> Saídas:{" "}
-            <strong className="text-red-700">{formattedExpenses}</strong>
+            <strong className="whitespace-nowrap text-red-700">{formattedExpenses}</strong>
           </span>
         </div>
 

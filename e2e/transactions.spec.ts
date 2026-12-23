@@ -27,6 +27,15 @@ test("opens the transfers page from the balance card", async ({ page }) => {
   await expect(page.getByText("Transferência e PIX")).toBeVisible();
 });
 
+test("keeps the dashboard inside a narrow phone screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.getByText("Saídas:")).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test("lists a new bank transfer", async ({ page }) => {
   await openFromMenu(page, "Transferências");
   await page.getByRole("combobox").selectOption("transfer");
