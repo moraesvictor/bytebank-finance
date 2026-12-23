@@ -12,7 +12,7 @@
 > - As páginas privadas são renderizadas no navegador, não no servidor.
 > - O usuário logado define só a quantidade de transações. Os valores são sorteados de novo a cada carregamento.
 > - A autenticação é simulada no navegador.
-> - O projeto não tem testes automatizados.
+> - O projeto tem testes automatizados desde dezembro de 2026: `npm test` roda os unitários e `npm run test:e2e` roda os de ponta a ponta, depois de `npx playwright install chromium` e `npm run build`. Os detalhes estão no [README em inglês](README.md#tests).
 >
 > Licença: [MIT](LICENSE).
 

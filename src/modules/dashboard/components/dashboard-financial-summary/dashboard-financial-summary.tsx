@@ -114,7 +114,7 @@ export const DashboardFinancialSummary = () => {
             <p className="text-2xl font-bold text-green-700">
               {formatCurrency(summary.currentIncome)}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-600">
               {formatVariation(summary.incomeVariation)} vs mês anterior
             </p>
           </div>
@@ -127,7 +127,7 @@ export const DashboardFinancialSummary = () => {
             <p className="text-2xl font-bold text-red-700">
               {formatCurrency(summary.currentExpenses)}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-600">
               {formatVariation(summary.expensesVariation)} vs mês anterior
             </p>
           </div>
@@ -148,7 +148,7 @@ export const DashboardFinancialSummary = () => {
             >
               {formatCurrency(summary.savings)}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-600">
               {formatVariation(summary.savingsVariation)} vs mês anterior
             </p>
           </div>

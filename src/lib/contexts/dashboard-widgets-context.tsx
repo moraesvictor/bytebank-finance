@@ -37,7 +37,7 @@ export const DashboardWidgetsProvider = ({ children }: { children: ReactNode }) 
       if (stored) {
         try {
           const parsed = JSON.parse(stored) as DashboardWidget[];
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             setWidgets(parsed);
           }
         } catch (error) {

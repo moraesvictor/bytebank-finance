@@ -35,7 +35,7 @@ export const DashBoardBankBalanceCard = () => {
           <span
             className={
               balanceVariation >= 0
-                ? "text-green-700 text-sm"
+                ? "text-green-800 text-sm"
                 : "text-red-700 text-sm"
             }
           >
@@ -47,7 +47,7 @@ export const DashBoardBankBalanceCard = () => {
         <div className="flex gap-4 text-sm text-gray-800">
           <span className="flex items-center gap-2">
             <BiMoney /> Entradas:{" "}
-            <strong className="text-green-700">{formattedIncome}</strong>
+            <strong className="text-green-800">{formattedIncome}</strong>
           </span>
           <span className="flex items-center gap-2">
             <AiOutlineAccountBook /> Saídas:{" "}

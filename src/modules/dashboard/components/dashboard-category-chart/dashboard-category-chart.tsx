@@ -66,7 +66,7 @@ export const DashboardCategoryChart = () => {
           <h2 className="text-lg font-semibold text-gray-900">
             Gastos por Categoria
           </h2>
-          <p className="text-sm text-gray-500 text-center py-8">
+          <p className="text-sm text-gray-600 text-center py-8">
             Nenhum gasto categorizado este mês
           </p>
         </div>

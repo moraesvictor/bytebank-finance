@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useId } from "react";
 import clsx from "clsx";
 import { InputSize } from "../input/input";
 
@@ -15,6 +15,7 @@ const DROPDOWN_SIZE_CLASSES: Record<InputSize, string> = {
 };
 
 type DropdownProps = {
+  id?: string;
   options: DropdownOption[];
   label?: string;
   onChange: (value: string) => void;
@@ -26,6 +27,7 @@ type DropdownProps = {
 };
 
 export const Dropdown = ({
+  id,
   options,
   label,
   onChange,
@@ -35,6 +37,9 @@ export const Dropdown = ({
   disabled = false,
   inputSize = "md",
 }: DropdownProps) => {
+  const generatedId = useId();
+  const selectId = id ?? generatedId;
+
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onChange(e.target.value);
   };
@@ -42,9 +47,12 @@ export const Dropdown = ({
   return (
     <div className="flex flex-col w-full">
       {label && (
-        <label className="mb-1 font-medium text-gray-700">{label}</label>
+        <label htmlFor={selectId} className="mb-1 font-medium text-gray-700">
+          {label}
+        </label>
       )}
       <select
+        id={selectId}
         onChange={handleChange}
         value={value}
         disabled={disabled}

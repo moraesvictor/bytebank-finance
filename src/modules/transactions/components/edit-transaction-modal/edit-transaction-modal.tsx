@@ -29,7 +29,7 @@ export const EditTransactionModal = ({
 
   const [description, setDescription] = useState(transaction.description);
   const [amount, setAmount] = useState<number>(
-    Math.abs(transaction.amount * 100)
+    Math.round(Math.abs(transaction.amount) * 100)
   );
   const [type, setType] = useState<"credit" | "debit">(transaction.type);
   const [category, setCategory] = useState<TransactionCategory | undefined>(
@@ -153,8 +153,14 @@ export const EditTransactionModal = ({
       />
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">Tipo</label>
+        <label
+          htmlFor="transaction-type"
+          className="text-sm font-medium text-gray-700"
+        >
+          Tipo
+        </label>
         <Dropdown
+          id="transaction-type"
           onChange={(value) => {
             setType(value as "credit" | "debit");
             setCategory(undefined);
@@ -168,8 +174,14 @@ export const EditTransactionModal = ({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium text-gray-700">Categoria</label>
+        <label
+          htmlFor="transaction-category"
+          className="text-sm font-medium text-gray-700"
+        >
+          Categoria
+        </label>
         <Dropdown
+          id="transaction-category"
           onChange={(value) =>
             setCategory(value ? (value as TransactionCategory) : undefined)
           }
@@ -178,7 +190,7 @@ export const EditTransactionModal = ({
           placeholder="Selecione uma categoria (sugerida automaticamente)"
         />
         {category && (
-          <p className="text-xs text-cyan-600">
+          <p className="text-xs text-cyan-700">
             Categoria sugerida automaticamente baseada na descrição
           </p>
         )}

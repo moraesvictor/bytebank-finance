@@ -22,7 +22,7 @@ export const DeleteTransactionModal = ({
         </strong>
         ?
       </p>
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-gray-600">
         Esta ação não pode ser desfeita.
       </p>
 

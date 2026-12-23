@@ -44,7 +44,7 @@ export const PixForm = ({ onChangeKeyPix, onChangeValue }: PixFormProps) => {
     <div className="flex flex-col gap-2">
       {fields.map((field) => (
         <div key={field.id} className="flex items-center gap-2">
-          <span className="text-sm text-gray-500 w-12 shrink-0">
+          <span className="text-sm text-gray-600 w-12 shrink-0">
             {field.label}
           </span>
           <Input

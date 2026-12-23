@@ -30,7 +30,7 @@ export const DashboardContainer = () => {
       </div>
 
       {widgets.length === 0 ? (
-        <div className="text-center text-gray-500 py-8">
+        <div className="text-center text-gray-600 py-8">
           Nenhum widget selecionado. Use o botão de configurações para adicionar widgets ao seu dashboard.
         </div>
       ) : (
