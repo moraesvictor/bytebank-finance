@@ -53,6 +53,7 @@ export const PieChartCard = ({ title, data, emptyMessage }: PieChartCardProps) =
                   cy="50%"
                   outerRadius={85}
                   dataKey="value"
+                  isAnimationActive={false}
                   labelLine={false}
                   label={({ x, y, textAnchor, index }) => (
                     <text
