@@ -39,6 +39,7 @@ export const InvestmentsChart = () => {
             <XAxis dataKey="month" fontSize="15" fontWeight="bold" />
             <YAxis fontSize="15" fontWeight="bold" />
             <Tooltip
+              itemStyle={{ color: "#1f2937" }}
               formatter={(value: number) =>
                 `R$ ${value.toLocaleString("pt-BR")}`
               }

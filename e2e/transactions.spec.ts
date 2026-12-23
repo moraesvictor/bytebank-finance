@@ -21,6 +21,12 @@ test("lists a new PIX transfer as an expense", async ({ page }) => {
   await expect(page.getByText("- R$ 19.99").filter({ visible: true })).toBeVisible();
 });
 
+test("opens the transfers page from the balance card", async ({ page }) => {
+  await page.getByRole("main").last().getByRole("link", { name: "Transferências" }).click();
+  await expect(page).toHaveURL("/transferencias");
+  await expect(page.getByText("Transferência e PIX")).toBeVisible();
+});
+
 test("lists a new bank transfer", async ({ page }) => {
   await openFromMenu(page, "Transferências");
   await page.getByRole("combobox").selectOption("transfer");
