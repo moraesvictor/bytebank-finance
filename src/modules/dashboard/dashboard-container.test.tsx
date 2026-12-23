@@ -88,4 +88,11 @@ describe("DashboardContainer", () => {
     expect(visibleWidgets()).toEqual([]);
     expect(screen.getByText(EMPTY_MESSAGE)).toBeTruthy();
   });
+
+  it("links the balance card to the transfers page", () => {
+    saveWidgets(["balance-card"]);
+    renderDashboard();
+    const link = screen.getByRole("link", { name: "Transferências" });
+    expect(link.getAttribute("href")).toBe("/transferencias");
+  });
 });

@@ -34,3 +34,18 @@ test("shows the same total in the summary and in the last chart point", async ({
     toNumber(await summary.innerText())
   );
 });
+
+test("numbers the slices like the legend", async ({ page }) => {
+  await startSession(page);
+  await page.goto("/investimentos");
+
+  const items = page
+    .getByRole("list", { name: "Distribuição por tipo" })
+    .getByRole("listitem");
+  const slices = page.locator(".recharts-pie-sector");
+  await expect(items.first()).toHaveText(/^1.+%$/);
+  await expect(slices).toHaveCount(await items.count());
+
+  const numbers = Array.from({ length: await items.count() }, (_, index) => `${index + 1}`);
+  await expect(page.locator(".recharts-pie-labels text")).toHaveText(numbers);
+});

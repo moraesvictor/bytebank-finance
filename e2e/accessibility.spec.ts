@@ -27,7 +27,7 @@ const LOADED: Record<string, (page: Page) => Locator> = {
   "/dashboard": (page) => page.getByText(/^[+-] R\$/),
   "/transacoes": (page) => page.getByText("Todas as transações foram carregadas"),
   "/transferencias": (page) => page.getByText(/^[+-] R\$/),
-  "/investimentos": (page) => page.locator(".recharts-legend-item"),
+  "/investimentos": (page) => page.getByRole("list", { name: "Distribuição por tipo" }),
 };
 
 for (const { path } of PRIVATE_PAGES) {
