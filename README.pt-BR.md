@@ -4,7 +4,7 @@
 
 > **Nota (dezembro de 2026):** este é o texto da entrega do curso, mantido como foi escrito, só com os links quebrados corrigidos. O que difere do código:
 >
-> - A versão instalada do Next.js é a 16.1.4, não a 15.5.3.
+> - As versões instaladas são Next.js 16.5.3 e React 19.3.1, não as citadas no texto abaixo.
 > - A pasta criada pelo `git clone` é `bytebank-finance`. O arquivo `tailwind.config.ts` não existe: o Tailwind CSS 4 é configurado no CSS.
 > - As variantes do Button são `default`, `ghost` e `alert`. `primary` e `secondary` não existem.
 > - O Module Federation está só preparado e vem desligado. Não há microfrontends remotos: todos os módulos rodam neste repositório.
